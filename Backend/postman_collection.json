@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Auth System API",
+    "description": "Complete authentication system with JWT + email verification",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Register User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{BASE_URL}}/api/auth/register" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\"\n}"
+        },
+        "description": "Creates a new user and sends a verification email. The user cannot log in until their email is verified."
+      }
+    },
+    {
+      "name": "2. Verify Email",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/auth/verify-email?token=YOUR_EMAIL_TOKEN_HERE",
+          "query": [{ "key": "token", "value": "YOUR_EMAIL_TOKEN_HERE" }]
+        },
+        "description": "Click the link from the verification email, or paste the token here. Sets isVerified=true on the user."
+      }
+    },
+    {
+      "name": "3. Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{BASE_URL}}/api/auth/login" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\"\n}"
+        },
+        "description": "Logs in and sets an httpOnly 'authToken' cookie. Must verify email first."
+      }
+    },
+    {
+      "name": "4. Get My Profile (Protected)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{BASE_URL}}/api/auth/me" },
+        "description": "Returns the current user's profile. Requires the authToken cookie from login."
+      }
+    },
+    {
+      "name": "5. Logout (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{BASE_URL}}/api/auth/logout" },
+        "description": "Clears the authToken cookie."
+      }
+    },
+    {
+      "name": "6. Resend Verification Email",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{BASE_URL}}/api/auth/resend-verification" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john@example.com\"\n}"
+        },
+        "description": "Resends the verification email with a fresh 10-minute token."
+      }
+    },
+    {
+      "name": "7. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{BASE_URL}}/health" },
+        "description": "Simple health check endpoint."
+      }
+    }
+  ]
+}
